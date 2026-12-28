@@ -1,0 +1,111 @@
+---
+layout: null
+permalink: /zh/
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101421">
+<title>奶奶，再来一个？</title>
+<meta name="description" content="雪夜的小站，奶奶的饺子刚出锅。帮小宝招呼完这最后一位，好陪奶奶吃顿热乎饭。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://cjyangski.github.io/one-more-gran/zh/">
+<link rel="alternate" hreflang="en" href="https://cjyangski.github.io/one-more-gran/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://cjyangski.github.io/one-more-gran/zh/">
+<link rel="alternate" hreflang="x-default" href="https://cjyangski.github.io/one-more-gran/">
+<meta property="og:title" content="奶奶，再来一个？">
+<meta property="og:description" content="雪夜的小站，奶奶的饺子刚出锅。帮小宝招呼完这最后一位，好陪奶奶吃顿热乎饭。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://cjyangski.github.io/one-more-gran/zh/">
+<meta property="og:image" content="https://cjyangski.github.io/one-more-gran/Gran.webp?v=d3e4149121b6">
+<meta property="og:image:alt" content="奶奶和小宝在雪夜的小站吃饺子">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../Gran.webp?v=d3e4149121b6" as="image" fetchpriority="high">
+<link rel="icon" href="../Bowl.webp?v=e522a96cea1c">
+<link rel="stylesheet" href="../game.css?v=6cc5f99202e4">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <path id="petal" d="M0 0 Q-12 -8 -8 -15 Q-5 -21 0 -18 Q5 -21 8 -15 Q12 -8 0 0Z"/>
+    <g id="flower">
+      <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      <circle r="4" fill="#201927"/><circle r="2" stroke="none"/>
+    </g>
+    <g id="branch" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path stroke-width="3" d="M-10 7 Q35 52 107 72 L174 131 Q228 152 340 151 M80 64 L118 119 L165 228 L210 275 M159 118 L202 116 L275 83 M39 44 L94 44 L143 23"/>
+      <path stroke-width="1.4" d="M0 19 L43 46 L92 64 L145 110 L200 139 L281 150 M109 109 L100 150 L107 172 M147 191 L215 208 L243 203 M142 28 L191 19 M240 98 L275 102 L292 91 M280 150 L300 134 L311 111 M47 46 L76 128 L76 155 M181 248 L184 282"/>
+      <g fill="#131927" stroke-width="1.8">
+        <use href="#flower" transform="translate(86 64) rotate(15) scale(1.5)"/><use href="#flower" transform="translate(198 120) rotate(18) scale(.8)"/><use href="#flower" transform="translate(168 224) rotate(16) scale(1.12)"/>
+        <use href="#flower" transform="translate(278 149) rotate(33) scale(1.3)"/><use href="#flower" transform="translate(147 29) scale(.6)"/>
+        <use href="#flower" transform="translate(74 132) scale(.85)"/><use href="#flower" transform="translate(215 206) scale(.55)"/>
+      </g>
+      <g fill="currentColor"><circle cx="342" cy="151" r="4"/><circle cx="100" cy="156" r="5"/><circle cx="272" cy="85" r="5"/><circle cx="212" cy="275" r="4"/><circle cx="311" cy="111" r="4"/><circle cx="88" cy="29" r="4"/></g>
+    </g>
+  </defs>
+</svg>
+<main id="stage">
+  <svg class="branch left" viewBox="0 0 380 310" aria-hidden="true"><use href="#branch"/></svg>
+  <svg class="branch right" viewBox="0 0 380 310" aria-hidden="true"><use href="#branch"/></svg>
+  <header id="route" aria-label="Level progress">
+    <svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#flower"/></svg>
+    <ol id="stops"></ol>
+    <svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#flower"/></svg>
+  </header>
+  <section id="field" aria-label="One More, Gran?">
+    <canvas id="scene" width="941" height="1672" tabindex="0" aria-label="Dumpling paddle. Slide to aim, release to serve. Arrow keys to aim, Space to serve." aria-describedby="summary"></canvas>
+    <div id="play" hidden>
+      <p id="count"></p><p id="timer" hidden></p>
+      <div id="caption"><strong id="aim"></strong><span id="tip"></span></div>
+    </div>
+    <article id="page">
+      <div id="copy">
+        <div class="eyebrow"><i></i><span id="chapter">冬夜小站</span><i></i></div>
+        <h1 id="title">奶奶，<em>再来一个？</em></h1>
+        <p id="story">锅里的水快开了……</p>
+        <button class="brass" id="next" disabled>上饺子喽</button>
+      </div>
+    </article>
+    <aside id="overlay" aria-labelledby="heading" hidden>
+      <div>
+        <svg viewBox="-22 -22 44 44" class="flower" aria-hidden="true"><use href="#flower"/></svg>
+        <h2 id="heading"></h2>
+        <p id="explain"></p>
+        <button id="resume" class="brass">Resume</button>
+        <button id="second"></button>
+        <button id="gentle" aria-pressed="false">No rush</button>
+      </div>
+    </aside>
+  </section>
+  <nav aria-label="Game controls">
+    <button id="music" aria-label="Music and sound" aria-pressed="true" title="Toggle music and sound">
+      <svg viewBox="0 0 28 28"><path d="M10 20V6l14-3v14M10 10l14-3"/><ellipse cx="6.5" cy="21" rx="3.5" ry="3" fill="currentColor"/><ellipse cx="20.5" cy="18" rx="3.5" ry="3" fill="currentColor"/><path class="mute" d="M2 2l24 24"/></svg><span>音乐已开</span>
+    </button>
+    <button id="undo" title="Undo last serve" aria-label="Undo last serve">
+      <svg viewBox="0 0 28 28"><path d="M11 5L3 12l8 7M4 12h12q10 0 8 11"/></svg><span>Undo</span>
+    </button>
+    <button id="hint" title="Show a winning move" aria-label="Show a winning move">
+      <svg viewBox="0 0 28 28"><path d="M10 19c0-4-4-4-4-9a8 8 0 0 1 16 0c0 5-4 5-4 9ZM11 22h6m-5 3h4M14 18v-5l-3-3m3 3 3-3"/></svg><span>Hint</span>
+    </button>
+    <button id="reset" title="Retry this tray" aria-label="Retry this tray">
+      <svg viewBox="0 0 28 28"><path d="M5 12a9.5 9.5 0 1 1 .5 7M4.5 5v7.5h7.2"/></svg><span>Retry</span>
+    </button>
+    <button id="pause" title="Pause" aria-label="Pause">
+      <svg viewBox="0 0 28 28"><path d="M9 6v16M19 6v16" stroke-width="4"/></svg><span>Pause</span>
+    </button>
+    <button id="language" lang="zh-CN" title="切换到简体中文" aria-label="切换到简体中文">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><ellipse cx="14" cy="14" rx="4.7" ry="10.5"/><path d="M4 11h20M4 17h20"/></svg><span>简体中文</span>
+    </button>
+    <button id="share" class="sr" hidden>Share the dumpling between both bowls</button>
+  </nav>
+  <div id="summary" class="sr" role="status" aria-atomic="true"></div>
+  <div id="audioNotice" hidden></div>
+</main>
+<button id="retry-load" class="brass" hidden style="position:fixed;bottom:4%;left:50%;transform:translateX(-50%);z-index:5;font-size:18px;height:48px">再试一次</button>
+<script src="../startup.js?v=fca684e73771"></script>
+<script type="module" src="../game.js?v=44a7f9355cae"></script>
+</body>
+</html>
