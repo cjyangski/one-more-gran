@@ -1,114 +1,159 @@
 const spec={"spriteRectsXYWH":{"dumpling":[40,119,524,442],"redBowl":[632,119,597,439],"paddle":[14,633,1224,566]}}
-const mediaFiles={"Gran.webp":"Gran.webp?v=d3e4149121b6","Pieces.webp":"Pieces.webp?v=fbe8a0343332","Counter.webp":"Counter.webp?v=5064704974eb","Meal.webp":"Meal.webp?v=3e8641e51526","Scenes.webp":"Scenes.webp?v=db59b868d6d7","Bowl.webp":"Bowl.webp?v=e522a96cea1c","One-More-Gran.mp3":"One-More-Gran.mp3?v=5c14f230c169","Catch.wav":"Catch.wav?v=dc75835b3405","Split.wav":"Split.wav?v=c6a97531b983","Land.wav":"Land.wav?v=c2e78b6e0964"}
+const mediaFiles={"Family.webp":"Family.webp?v=d79252f7fe08","Eyes.webp":"Eyes.webp?v=3caecb749c68","Station.webp":"Station.webp?v=1e657b56ed38","Gran.webp":"Gran.webp?v=d3e4149121b6","Pieces.webp":"Pieces.webp?v=fbe8a0343332","Counter.webp":"Counter.webp?v=5064704974eb","Meal.webp":"Meal.webp?v=3e8641e51526","Relay.webp":"Relay.webp?v=020f0257825e","Sling.webp":"Sling.webp?v=89d60596a842","Scenes.webp":"Scenes.webp?v=db59b868d6d7","Spoons.webp":"Spoons.webp?v=82fb81d4cb52","Bowl.webp":"Bowl.webp?v=e522a96cea1c","One-More-Gran.mp3":"One-More-Gran.mp3?v=5c14f230c169","Catch.wav":"Catch.wav?v=dc75835b3405","Split.wav":"Split.wav?v=c6a97531b983","Land.wav":"Land.wav?v=c2e78b6e0964"}
 const assetURL=name=>new URL(mediaFiles[name],import.meta.url).href
-// Narrative and control copy live separately from the rules and timing.
+// Each moment shares its time cue and action with the chapter art.
 const englishChapters=[
-  {"name":"Just one","story":"“Come sit with me, Gran.”\nShe blows on Bo’s dumpling. Her own bowl is empty. “After the last customer.”","lessons":["One dumpling for each hollow dot."]},
-  {"name":"Room for one more?","story":"Bo knocks twice. “He’s tiny, Gran.”\nA tuba squeezes through the door.\n“I meant the fellow behind it.”","lessons":["Send one through steam to feed two.","Two dumplings. Four hollow dots."]},
-  {"name":"One whole band","story":"“One more musician?” Gran asks.\n“Just one band.” The drummer taps back twice. Three ribbons of steam rise.","lessons":["Wait for ×3 in the middle, then release.","Split three ways. Finish with care.","Watch which bowl needs three."]},
-  {"name":"Make room","story":"The porter hears Bo’s two knocks.\n“I’ll clear the bowls,” he says.\n“Slide along, everyone!”","lessons":["Full bowls leave. The rest slide together.","Which bowl should leave first?","Catch the drummer’s beat twice."]},
-  {"name":"The last train","story":"“One more what, Bo?”\nA whistle answers. Gran reaches for a much bigger rolling pin.","lessons":["Two triple arches take turns. Watch both.","The far bowl needs every serve.","One last carriage. Every dumpling counts."]},
-  {"name":"One more, Gran?","story":"Two knocks. Gran looks down the track.\nNo more trains.\nThis time, someone pulls up a stool.","lessons":[""]}
-]
-const chineseChapters=[
-  {name:'一块儿吃',
-   story:'“奶奶，说好了一块儿吃的。”\n“哎，忙完这最后一位就来。”\n奶奶吹凉了小宝的饺子，自己的碗还空着。',
-   lessons:['一个空圈，添一个饺子。']},
-  {name:'就添一位',
-   story:'笃，笃。“奶奶，他才这么点儿大。”\n一把大号横着挤进了门。\n“我说的是……后头吹号的那个。”',
-   lessons:['穿过那道热气，两只碗里各落一个。','两个饺子，四个空圈。']},
-  {name:'再添双筷子？',
-   story:'“一位？”奶奶竖起一根手指。\n“一队。”小宝说，“一整支乐队。”\n笃，笃。打鼓的姑娘也轻轻敲了两下。',
-   lessons:['瞄准中间，等 ×3 亮了再松手。','先分给三碗，再瞧瞧哪碗还缺。','瞧仔细了，哪碗要三个？']},
-  {name:'大伙儿挪一挪',
-   story:'小宝在窗棂上轻轻敲了两下。\n站台上的叔叔冲他眨了眨眼。\n“碗我来收。大伙儿往里挪挪！”',
-   lessons:['盛满的碗一撤，剩下的就挨到一块儿了。','先盛满哪一碗好呢？','看准时机，连着接两次 ×3。']},
-  {name:'末班车',
-   story:'“这回又要添个什么呀？”\n小宝还没开口，汽笛先替他答了。\n奶奶二话没说，换了根最长的擀面杖。',
-   lessons:['两道 ×3 轮流亮，瞧准了再出手。','每回都得给最右边那碗添一个。','最后一节车厢了，一个也不能少。']},
-  {name:'奶奶，再来一个？',
-   story:'笃，笃。奶奶又朝站台上望去。\n这回，响的是身后那张小板凳。\n“奶奶，您坐这儿。”',
+  {time:'New Year’s Eve',name:'Pleats',
+   story:'Mum and Dad were on the last train home. At the station shop, Gran showed Bo how to fold dumplings. His nose was white with flour.',
+   lessons:['One dumpling for each hollow dot.']},
+  {time:'Dusk',name:'The first bite',
+   story:'Gran always saved the first one for Bo.\nHe’d lost two front teeth by now. She still blew on it twice.',
+   lessons:['Send one through steam to feed two.','Two dumplings. Four hollow dots.']},
+  {time:'Lantern light',name:'Come in, come in',
+   story:'The train was late. Outside, a boy in a furry hat stamped his feet to keep warm. Bo stood on tiptoe and lifted the curtain for him.',
+   lessons:['Wait for ×3 in the middle, then release.','Split three ways. Finish with care.','Watch which bowl needs three.']},
+  {time:'Nightfall',name:'By the window',
+   story:'The boy by the window was too far away. Gran slipped a little wooden slingshot into Bo’s hands. “Pull back. Wait… Now!”',
+   lessons:['Hold or pull down. Release on gold.']},
+  {time:'Later that evening',name:'The swallow bowl',
+   story:'Bo cleared two stacks of bowls. Gran’s swallow bowl was empty too. He ran a finger inside. Bone dry.',
+   lessons:['Full bowls leave. The rest slide together.','Which bowl should leave first?','Catch the red ×3 twice.']},
+  {time:'The last train',name:'Home at last',
+   story:'Dad hadn’t even put his bag down when Bo ran into Mum’s arms. He held on tight.\n“Mum? Gran hasn’t eaten yet.”',
+   lessons:['Two triple arches take turns. Watch both.','The far bowl needs every serve.','One last carriage. Every dumpling counts.']},
+  {time:'Nine o’clock',name:'Two taps',
+   story:'Mum took the ladle. Dad slid a bowl down the counter. “Pull back. Wait… Now!”\n“Dad, did Gran teach you too?”',
+   lessons:['Aim ahead. Release when the rim glows.']},
+  {time:'Closing time',name:'A little stool',
+   story:'The last bowl was washed.\n“You go ahead. I’ll just…”\nBo nudged a stool up behind Gran’s knees.',
    lessons:['']}
 ]
-const numbers='一二三四五六'
+const chineseChapters=[
+  {time:'除夕午后',name:'捏花边',
+   story:'爸妈坐末班车回家过年。\n车站的饺子铺里，奶奶教小宝捏花边。\n花边还没捏好，鼻尖先白了。',
+   lessons:['一个空圈，添一个饺子。']},
+  {time:'天擦黑',name:'头一个',
+   story:'头一个饺子，照例归小宝。\n都换了两颗门牙了，奶奶还是怕他烫着，\n吹了一口，又吹一口。',
+   lessons:['穿过那道热气，两只碗里各落一个。','两个饺子，四个空圈。']},
+  {time:'掌灯时分',name:'往里坐',
+   story:'车晚点了。\n门外，戴绒帽的小朋友冻得直跺脚。\n小宝踮起脚，把门帘掀得高高的。',
+   lessons:['瞄准中间，等 ×3 亮了再松手。','先分给三碗，再瞧瞧哪碗还缺。','瞧仔细了，哪碗要三个？']},
+  {time:'入夜',name:'靠窗那桌',
+   story:'靠窗那桌太远，小宝够不着。\n奶奶往他手里塞了把小弹弓。\n“往后拉，等一等……松手！”',
+   lessons:['按住或往下拉，碗沿亮了就松手。']},
+  {time:'夜渐深',name:'燕子碗',
+   story:'小宝收了两摞空碗。\n奶奶那只燕子碗也空着。\n他伸手一摸，碗里还是干的。',
+   lessons:['盛满的碗一撤，剩下的就挨到一块儿了。','先盛满哪一碗好呢？','看准时机，连着接两次 ×3。']},
+  {time:'末班车进站',name:'回来了',
+   story:'爸爸还没放下箱子，小宝就扑进了妈妈怀里。\n抱了好一会儿，他才凑到妈妈耳边。\n“妈，奶奶还没吃呢。”',
+   lessons:['两道 ×3 轮流亮，瞧准了再出手。','每个饺子都得分到最右边那只碗里。','最后一节车厢了，一个也不能少。']},
+  {time:'站钟敲了九下',name:'一递一接',
+   story:'妈妈接过汤勺，爸爸把碗一推。\n“往后拉，等一等……松手！”\n“爸，你也是奶奶教的呀？”',
+   lessons:['瞄在碗前头，碗沿一亮就松手。']},
+  {time:'打烊时分',name:'小板凳',
+   story:'最后一只碗也洗好了。\n“你们先吃，我再……”\n小宝把小板凳往奶奶腿边挪了挪。',
+   lessons:['']}
+]
+const numbers='一二三四五六七八'
 const languages={
  en:{
   chapters:englishChapters,
   title:'One More, Gran?',opening:'One More, <em>Gran?</em>',
-  buttons:['Start serving','Let him in','Join the band','Make room','Serve the train','Sit with Gran'],
-  endLabel:'Six stops · Two bowls',endTitle:'Together, at last.',
-  endStory:'The last train stays the night.\nFor once, the dumplings are still hot when Gran takes her first bite.',again:'Play again',
-  chapter:i=>'Level '+(i+1)+' of 6',
+  buttons:['Cook the first batch','Try one','Come inside','Try the slingshot','Help Gran','One last rush','Team up with Dad','Sit with Gran'],
+  endLabel:'New Year’s Eve · Supper',endTitle:'All four of us',
+  endStory:'Every year, someone had to heat up Gran’s dumplings again. This year she took one little bite and laughed.\n“Ooh, it’s still hot!”',
+  spoons:'Borrow two spoons',again:'Play again',
+  afterLabel:'After supper',afterTitle:'One more, Bo?',
+  afterStory:'Bo put on a pair of spoon glasses. Gran laughed so hard her own glasses slipped. She asked for an encore. He gave her six.',
+  chapter:i=>englishChapters[i].time+' · '+(i+1)+' of 8',
   stop:(i,done)=>'Level '+(i+1)+', '+englishChapters[i].name+(done?', complete':''),
   count:(i,j,n)=>'Level '+(i+1)+(n>1?'   ·   Tray '+(j+1)+' / '+n:'   ·   '+englishChapters[i].name),
   time:n=>n+' s',stock:n=>n+' dumpling'+(n===1?'':'s')+' left',
+  charge:'Hold or pull down to charge.',ready:'Ready',wind:'Hold…',fire:'Release!',aimBowl:'Aim at the bowl',guided:'I’ll aim. Hold until the rim glows.',
+  weak:'Hold a little longer, or pull down.',miss:'Missed. Watch the rim on the next one.',missMoving:'Aim where the bowl will be.',
+  slide:'Aim ahead. Release on gold.',line:'Aim at the bowl. Release on gold.',easyAim:'Release when the rim glows.',lead:'Aim ahead',
+  reserve:n=>n?n+' spare'+(n===1?'':'s'):'No spares',loss:n=>'One lost · '+n+' left',
+  bowl:(i,n)=>'Bowl '+i+' / '+n,streak:n=>'In time ×'+n,best:n=>'Best run ×'+n,
+  passHelp:'Hold or pull down. Aim where the bowl will be when the dumpling lands. Release on gold. A miss costs one dumpling.',
   one:'Last dumpling',openingAim:'One dumpling per hollow dot',openingTip:'Slide to aim · Release to serve',clear:'All served!',
   lastBowl:'One bowl to go.',twoBowls:'The two bowls now share an arch.',threeBowls:'The triple moves to the middle.',
   tryUndo:'Try undoing the last serve.',serveNow:'This is the shot. Serve now.',
   moveLeft:'Slide left to line up the shot.',moveRight:'Slide right to line up the shot.',
   waitTriple:'Wait here for the red ×3.',waitClose:'Wait for the arch to close.',
   full:'That bowl is full. Try a hollow dot.',short:'Short a dumpling? Undo to try another way.',
-  headings:['A little rest','The whistle blew','A few dots left'],
-  explanations:['Aim with a drag or the arrow keys. Release or press Space to serve. Steam shares one dumpling between the glowing bowls.','Bo saves your place. Try the same tray again, or take the clock off.','Each hollow dot needs one serving. Undo your last move or try this tray again.'],
+  headings:['A little rest','The whistle blew','A few dots left','Not quite enough'],
+  explanations:['Drag or use arrow keys. From level 4, hold to charge, then release. Space works too. Steam shares one dumpling between the glowing bowls.','Bo saves your place. Try the same tray again, or take the clock off.','Each hollow dot needs one serving. Undo your last move or try this tray again.','Too many went wide. Let’s try this tray again. Release when the rim glows.'],
   resume:'Resume',retry:'Retry this tray',restart:'Restart this tray',undo:'Undo last serve',
-  untimed:'Retry without a timer',gentleOn:'No rush on · Longer openings',gentleOff:'No rush · Longer openings, no timer',
+  untimed:'Retry without a timer',gentleOn:'No rush on · Auto charge',gentleOff:'No rush · Auto charge, no timer',
   musicStart:'Tap to hear',musicOn:'Music on',musicOff:'Music off',sound:'Music and sound',toggleSound:'Toggle music and sound',audioError:'Audio unavailable · You can still play.',
   actions:{undo:['Undo','Undo last serve'],hint:['Hint','Show a winning move'],reset:['Retry','Retry this tray'],pause:['Pause','Pause']},
   route:'Level progress',nav:'Game controls',share:'Share the dumpling between both bowls',
-  scene:'Dumpling paddle. Slide to aim, release to serve. Arrow keys to aim, Space to serve.',
-  closing:['Bo blows on Gran’s dumpling, just as she did for him.','Bo holds two spoons to his eyes like Gran’s glasses. They laugh.'],
-  summary:(i,left,stock,tip,aim)=>(i===5?'Bo and Gran have two empty bowls. One dumpling remains.':'Level '+(i+1)+'. Remaining from left '+left.join(', ')+'. Supply '+stock+'. '+tip)+' Aiming at '+aim.join(' and ')+'.'
+  scene:'Slide or use the arrow keys to aim. From level four, hold or pull down to charge. Space also works.',
+  closing:['Bo held out a dumpling for Gran.\nHe blew on it twice.','Two spoons went up together.'],
+  summary:(i,left,stock,tip,aim)=>(i===7?'Bo and Gran have two empty bowls. One dumpling remains.':'Level '+(i+1)+'. Remaining from left '+left.join(', ')+'. Supply '+stock+'. '+tip)+' Aiming at '+aim.join(' and ')+'.'
  },
  'zh-CN':{
   chapters:chineseChapters,
   title:'奶奶，再来一个？',opening:'奶奶，<em>再来一个？</em>',
-  buttons:['上饺子喽','快请进','开席喽','挪个座儿','招呼大伙儿','陪奶奶坐坐'],
-  endLabel:'冬夜小站 · 尾声',endTitle:'两碗热饺子',
-  endStory:'“奶奶，这回还等谁呀？”\n奶奶捧着热乎乎的碗，往小宝身边挪了挪。\n“等你呀。说好了一块儿吃的。”',again:'再玩一回',
-  chapter:i=>'第'+numbers[i]+'关 · 共六关',
+  buttons:['下饺子喽','尝一个','请大伙儿进来','跟奶奶学一招','给奶奶搭把手','再忙一阵','跟爸爸搭把手','陪奶奶坐坐'],
+  endLabel:'除夕夜 · 年夜饭',endTitle:'一家四口',
+  endStory:'往年，奶奶那碗饺子总得回锅热一热。\n今年，她刚咬了一小口，就笑了。\n“哎哟，还烫嘴呢。”',
+  spoons:'借两把勺子',again:'再玩一回',
+  afterLabel:'饭后 · 小把戏',afterTitle:'小宝，再来一个？',
+  afterStory:'小宝拿两把勺子当眼镜，学奶奶的样子。\n奶奶笑得眼镜都歪了。\n这一晚，小宝一共演了七回。',
+  chapter:i=>chineseChapters[i].time+' · 第'+numbers[i]+'关',
   stop:(i,done)=>'第'+numbers[i]+'关，'+chineseChapters[i].name+(done?'，已过关':''),
   count:(i,j,n)=>'第'+numbers[i]+'关 · '+(n>1?'第'+numbers[j]+'桌（共'+numbers[n-1]+'桌）':chineseChapters[i].name),
   time:n=>n+' 秒',stock:n=>'还剩 '+n+' 个饺子',
+  charge:'按住或往下拉，拉满再松手。',ready:'拉满了',wind:'按住……',fire:'松手！',aimBowl:'瞄准碗口',guided:'我来瞄准，你按住，碗沿亮了就松手。',
+  weak:'多按一会儿，或者往下拉。',miss:'打偏了。下一发看准碗口。',missMoving:'差一点！试着瞄在碗前头。',
+  slide:'往碗前面瞄一点，碗沿亮了就松手。',line:'瞄准碗口，亮了就松手。',easyAim:'碗沿亮了就松手。',lead:'往前瞄',
+  reserve:n=>n?'可失手 '+n+' 次':'一个也不能丢',loss:n=>'丢了一个 · 还剩 '+n+' 个',
+  bowl:(i,n)=>'第 '+i+' 碗，共 '+n+' 碗',streak:n=>'合拍 ×'+n,best:n=>'连续合拍 ×'+n,
+  passHelp:'按住或往下拉。碗在动，就往前瞄一点。\n碗沿亮了就松手。打偏一次，少一个饺子。',
   one:'最后一个饺子',openingAim:'一个空圈，添一个饺子',openingTip:'左右滑动瞄准，松手上饺子',clear:'齐活儿！',
   lastBowl:'就剩这一碗了。',twoBowls:'两碗挨到一块儿了，试试一分为二。',threeBowls:'×3 现在移到正中间了。',
   tryUndo:'试试撤回上一步。',serveNow:'瞄准了，快出手！',
   moveLeft:'往左滑一点儿。',moveRight:'往右滑一点儿。',
   waitTriple:'先别动，等红色的 ×3 亮起来。',waitClose:'等热气散了再出手。',
   full:'这碗盛满了，找找还有空圈的碗。',short:'饺子不够分了，撤回一步试试。',
-  headings:['歇会儿吧','汽笛响了','还差几个饺子'],
-  explanations:['左右拖动瞄准，松手送出饺子。\n也可以用方向键瞄准，按空格键送出。\n穿过热气，亮着的碗里各添一个。','小宝给你留着位子呢。\n再试试这桌，也可以关掉倒计时。','每个空圈都还差一个饺子。\n可以撤回上一步，或从这桌重新开始。'],
+  headings:['歇会儿吧','汽笛响了','还差几个饺子','饺子不够了'],
+  explanations:['左右拖动瞄准，松手送出饺子。\n第四关起按住蓄力，也能用方向键和空格。\n穿过热气，亮着的碗里各添一个。','小宝给你留着位子呢。\n再试试这桌，也可以关掉倒计时。','每个空圈都还差一个饺子。\n可以撤回上一步，或从这桌重新开始。','打偏的饺子捡不回来啦。\n再试一次，等碗沿亮了再松手。'],
   resume:'接着玩',retry:'这桌再来一回',restart:'这桌重来',undo:'撤回上一步',
-  untimed:'关掉倒计时再试',gentleOn:'慢玩已开 · 热气散得慢',gentleOff:'慢慢玩 · 不计时，热气散得慢',
+  untimed:'关掉倒计时再试',gentleOn:'慢玩已开 · 自动蓄力',gentleOff:'慢慢玩 · 不计时，自动蓄力',
   musicStart:'轻点播放',musicOn:'音乐已开',musicOff:'音乐已关',sound:'音乐和音效',toggleSound:'开启或关闭音乐和音效',audioError:'声音暂时放不了，游戏可以照常玩。',
   actions:{undo:['撤回','撤回上一步'],hint:['提示','提示下一步怎么走'],reset:['重来','这桌重来'],pause:['暂停','暂停游戏']},
   route:'闯关进度',nav:'游戏操作',share:'把这个饺子分给奶奶和小宝',
-  scene:'左右滑动木铲瞄准，松手送出饺子。也可以用方向键瞄准，按空格键送出。',
-  closing:['小宝把饺子凑到嘴边，轻轻吹了吹。刚才奶奶也是这么给他吹的。','奶奶的眼镜蒙上了一层雾。小宝把两把勺子举到眼前，也戴上了“眼镜”。一老一小笑成了一团。'],
-  summary:(i,left,stock,tip,aim)=>(i===5?'小宝和奶奶面前各有一只空碗，只剩一个饺子了。':'第'+numbers[i]+'关。从左往右，每碗还差的饺子数是'+left.join('、')+'。手里还有'+stock+'个。'+tip)+' 瞄准了第'+aim.join('、第')+'碗。'
+  scene:'左右滑动瞄准，松手送出饺子。第四关起按住蓄力，也能用方向键和空格。',
+  closing:['这回，换小宝吹了一口，又吹一口。','两把勺子，一起举了起来。'],
+  summary:(i,left,stock,tip,aim)=>(i===7?'小宝和奶奶面前各有一只空碗，只剩一个饺子了。':'第'+numbers[i]+'关。从左往右，每碗还差的饺子数是'+left.join('、')+'。手里还有'+stock+'个。'+tip)+' 瞄准了第'+aim.join('、第')+'碗。'
  }
 }
 
 // Each tray contains the bowl order, the supply and an optional time limit.
 const chapters=[
-  {"image":"opening","board":"home","trays":[[[1,1,1],3]]},
-  {"image":"horn","board":"horn","trays":[[[1,1,1],2],[[1,2,1],2]]},
-  {"image":"band","board":"band","trays":[[[1,1,1],1],[[2,1,2],3],[[1,3,2],3]]},
-  {"image":"platform","board":"platform","trays":[[[2,1,2],2],[[2,3,1],3],[[3,2,3],3]]},
-  {"image":"crowd","board":"crowd","trays":[[[2,1,2,2],3,15],[[2,1,2,3],3,13],[[4,3,1,3],4,12]]},
+  {"image":"fold","board":"fold","trays":[[[1,1,1],3]]},
+  {"image":"taste","board":"taste","trays":[[[1,1,1],2],[[1,2,1],2]]},
+  {"image":"curtain","board":"guests","trays":[[[1,1,1],1],[[2,1,2],3],[[1,3,2],3]]},
+  {"image":"lesson","board":"far","pass":true,"extra":2,"trays":[[[1,2,1],4]]},
+  {"image":"swallow","board":"swallow","trays":[[[2,1,2],2],[[2,3,1],3],[[3,2,3],3]]},
+  {"image":"arrival","board":"arrival","trays":[[[2,1,2,2],3,19],[[2,1,2,3],3,17],[[4,3,1,3],4,16]]},
+  {"image":"team","board":"partners","pass":true,"relay":true,"extra":1,"trays":[[[1,1,2,1,1,2],8,22]]},
   {"image":"stool","board":"home","trays":[[[1,1],1]]}
 ]
-const travel=.52, approach=.22, shiftTime=.44
+const travel=.52, approach=.22, shiftTime=.44, flyPast=.31
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 const remaining=a=>a.reduce((s,v)=>s+v,0)
 function arrangement(level,left) {
   const ids=left.map((_,i)=>i).filter(i=>level<3 || left[i]>0)
+  if(chapters[level].pass)return ids.slice(0,1).map(id=>({id,x:.5}))
   const dx=[0,0,.338,.272,.215][ids.length]||0
   return ids.map((id,j)=>({id,x:.5+(j-(ids.length-1)/2)*dx}))
 }
 function legal(level,left) {
   const slots=arrangement(level,left)
   const moves=[]
-  for(let size=level<1?1:level===1||level===5?2:3;size>=1;size--){
+  for(let size=level<1?1:level===1||level===chapters.length-1?2:3;size>=1;size--){
     for(let k=0;k<=slots.length-size;k++) {
       const dest=slots.slice(k,k+size).map(s=>s.id)
       if(dest.every(i=>left[i]>0))moves.push(dest)
@@ -126,7 +171,7 @@ function plan(level,left,stock) {
   }
   return null
 }
-// A single shot owns its original destinations until all of them land.
+// Steam arches reserve their destinations. A moving bowl catches only at impact.
 class Campaign {
   constructor(emit=()=>{}) {
     this.emit=emit;this.gentle=false;this.reduced=false
@@ -134,7 +179,34 @@ class Campaign {
     this.story(0)
   }
   get chapter(){return chapters[this.level]}
-  get last(){return this.level===5}
+  get last(){return this.level===chapters.length-1}
+  get pass(){return !!this.chapter.pass}
+  get relay(){return !!this.chapter.relay}
+  get charged(){return this.level>=3&&!this.last}
+  get moving(){return this.phase!=='story'&&this.pass&&!this.reduced&&(this.relay||this.slots[0].id>0)}
+  get power(){return !this.charged||this.gentle?1:this.held==null?0:clamp(Math.max(this.pull,(this.t-this.held)/.34),0,1)}
+  get canHold(){return this.open||(!this.paused&&this.charged&&this.phase==='shift')}
+  press(){if(this.canHold&&this.charged&&this.held==null)this.held=this.t}
+  drawBack(dy){if(this.held!=null)this.pull=clamp(dy/.088,0,1)}
+  cancelHold(){this.held=null;this.pull=0}
+  get spares(){return (this.chapter.extra||0)-this.misses}
+  // Centre-line serves released on the second tap meet the rim one flight later.
+  get beat(){return this.gentle?2.4:this.relay?1.60:2.06}
+  get cycle(){return (this.t-this.beatStart-1.1)/this.beat}
+  track(ahead=0){return .5+.306*Math.sin(Math.PI*(this.cycle+(ahead-travel)/this.beat))}
+  bowlAt(ahead=0){return this.moving?this.track(ahead):.5}
+  get aimX(){return this.pass&&this.hint?this.bowlAt(travel):this.x}
+  overlaps(x,rim){return Math.abs(x-rim)<=(this.gentle?.15:this.relay?.108:.12)}
+  // Preview only. Neither the glow nor the landing point is stored on release.
+  get inRange(){return this.overlaps(this.aimX,this.bowlAt(travel))}
+  get onBeat(){return Math.abs(this.cycle-Math.round(this.cycle))*this.beat<.19}
+  cueUntil(end){
+    if(!(this.open||this.phase==='shift')||!this.moving||end-this.t>.3)return
+    for(const [lead,kind] of [[.54,'wind'],[.105,'beat']]){
+      const boundary=(this.cycle+lead/this.beat)
+      if(Math.floor(boundary)<Math.floor(boundary+(end-this.t)/this.beat))this.emit(kind)
+    }
+  }
   get seconds(){return this.gentle?0:this.chapter.trays[this.tray][2]||0}
   get elapsed(){return this.began==null?0:this.t-this.began}
   get clock(){return Math.max(0,this.seconds-this.elapsed)}
@@ -142,14 +214,23 @@ class Campaign {
   get progress(){return this.t-this.since}
   setPhase(p){this.phase=p;this.since=this.t;this.emit('phase',p)}
   story(n){
+    this.cancelHold();this.step=0;this.streak=0;this.best=0
     this.level=n;this.tray=0;this.returns=0;this.paused=false;this.helped=false
     this.shot=null;this.began=null;this.hint=null;this.history=[]
     this.setPhase('story')
   }
+  // Leave supper on screen until the player chooses the after-dinner joke.
+  borrowSpoons(){
+    if(this.phase!=='ending'||this.step===2)return false
+    this.step=2;this.since=this.t
+    return true
+  }
   start(tray=0){
+    this.cancelHold();this.streak=0;this.best=0
     this.tray=tray;this.began=null;this.hint=null;this.notice='';this.until=0
     const [order,stock]=this.chapter.trays[tray]
-    this.left=[...order];this.stock=stock;this.order=order
+    this.misses=0;this.exitSide=-1
+    this.left=[...order];this.stock=stock+(this.chapter.extra||0);this.order=order
     this.history=[];this.returns=0;this.shot=null;this.previous=null;this.old=null
     this.paused=false;this.beatStart=this.t
     this.slots=arrangement(this.level,this.left)
@@ -160,15 +241,16 @@ class Campaign {
   get pulse(){
     if(this.level<2 || this.last || this.slots.length<3 || this.left.some(v=>v===0)&&this.level===2)return null
     const four=this.slots.length===4
-    const cadence=this.level===2?2.45:this.level===3?2.15:1.8
+    const cadence=this.level===2?2.45:this.level===4?2.15:1.8
     const t=this.t-this.beatStart
     const part=Math.floor(t/cadence)
     const k=four?part%2+1:1
     const f=t/cadence-part
-    const window=this.gentle ? .18 : this.level===2 ? .46 : this.level===3 ? .53 : .57
+    const window=this.gentle ? .18 : this.level===2 ? .46 : this.level===4 ? .53 : .57
     return {k,active:f>=window,amount:f<window?f/window:(1-f)/(1-window)}
   }
   get lanes(){
+    if(this.pass)return [{x:this.aimX,targets:[this.slots[0].id]}]
     const all=[],s=this.slots,b=this.pulse
     for(let j=0;j<s.length;j++) {
       const arc=b?.k===j
@@ -180,6 +262,7 @@ class Campaign {
     function indexArc(arc,beat){return arc?(beat.active?'lit':'soon'):''}
   }
   steer(x,force=false) {
+    if(this.pass){this.x=clamp(x,.15,.85);this.lane=0;return}
     const L=this.lanes
     if(!L.length)return
     this.x=clamp(x,L[0].x,L.at(-1).x)
@@ -187,7 +270,7 @@ class Campaign {
     if(this.last && this.returns>=2 && Math.abs(this.x-.5)<.126)next=1
     if(force || !L[this.lane] || this.last || Math.abs(this.x-L[next].x)+.015<Math.abs(this.x-L[this.lane].x))this.lane=next
   }
-  choose(i){const L=this.lanes;this.steer(L[clamp(i,0,L.length-1)].x,true)}
+  choose(i){if(this.pass){this.steer(this.x+i*.07);return}const L=this.lanes;this.steer(L[clamp(i,0,L.length-1)].x,true)}
   tell(key,sec=2){this.notice=key;this.until=this.t+sec}
   assist(){
     if(!this.open || this.last)return
@@ -200,6 +283,8 @@ class Campaign {
   }
   get hintKey(){
     if(!this.hint)return ''
+    if(this.pass)return 'guided'
+    if(this.charged&&this.power<1)return 'charge'
     const here=this.lanes[this.lane]?.targets
     if(here?.join()===this.hint.join())return 'serveNow'
     const first=this.slots.findIndex(s=>s.id===this.hint[0])
@@ -210,23 +295,50 @@ class Campaign {
   }
   shoot(){
     if(!this.open)return false
+    const power=this.power
+    this.cancelHold()
     const lane=this.lanes[this.lane]
+    if(power<1){
+      // A slack band hasn't launched anything.
+      this.tell('weak',1.6);this.emit('bump');return false
+    }
     if(lane.targets.some(i=>this.left[i]<=0)){this.tell('full');this.emit('bump');return false}
+    const origin=this.pass?lane.x:this.x
     this.hint=null;this.until=0
-    this.shot={...lane,origin:this.x,start:this.t,passed:false,sendBack:this.last && lane.targets.length===1}
+    this.shot={...lane,targets:this.pass?[]:lane.targets,origin,timely:this.relay&&this.onBeat,start:this.t,passed:false,sendBack:this.last && lane.targets.length===1}
     if(this.began===null)this.began=this.t
-    if(!this.last)this.history.push({left:[...this.left],stock:this.stock,x:this.x})
+    if(!this.last&&!this.pass)this.remember(this.stock)
     this.stock--
     this.setPhase('flight');this.emit('launch',this.shot)
     return true
   }
+  remember(stock){
+    this.history.push({left:[...this.left],stock,misses:this.misses,x:this.x})
+  }
   land(){
     const shot=this.shot
+    if(this.pass){
+      const rim=this.bowlAt()
+      if(!this.overlaps(shot.origin,rim)){
+        this.streak=0;this.misses++
+        this.tell(this.moving?'missMoving':'miss',1.55)
+        this.setPhase('miss');this.emit('lost')
+        return
+      }
+      this.remember(this.stock+1)
+      shot.targets=[this.slots[0].id]
+      shot.offset=shot.origin-rim
+      this.exitSide=this.bowlAt(.001)>rim?1:-1
+    }
     if(shot.sendBack){
       this.returns++;this.emit('return',shot);this.setPhase('returning');return
     }
     this.shot=null;this.old=this.slots;this.previous=this.left
     this.left=subtract(this.left,shot.targets)
+    if(this.relay){
+      this.streak=shot.timely?this.streak+1:0
+      this.best=Math.max(this.best,this.streak)
+    }
     this.emit('land',shot)
     if(!remaining(this.left)){
       this.setPhase('clear')
@@ -234,7 +346,7 @@ class Campaign {
       else this.emit('chime')
     } else if(!this.stock)this.fail('empty')
     else if(this.seconds && this.clock===0)this.fail('time')
-    else if(arrangement(this.level,this.left).length!==this.slots.length){
+    else if(this.pass?!this.left[shot.targets[0]]:arrangement(this.level,this.left).length!==this.slots.length){
       this.after=arrangement(this.level,this.left)
       this.setPhase('shift')
     } else this.ready()
@@ -244,18 +356,19 @@ class Campaign {
     if(this.history.length && !plan(this.level,this.left,this.stock))this.tell('short',5)
   }
   undo(){
-    if(!this.history.length || this.last || this.paused || this.phase!=='aim' && this.phase!=='failed')return
+    if(!this.history.length || this.last || (this.phase==='failed'&&this.reason==='lost') || this.paused || this.phase!=='aim' && this.phase!=='failed')return
     if(this.phase==='failed' && this.reason==='time')return
+    this.cancelHold();this.streak=0
     const s=this.history.pop()
-    this.left=s.left;this.stock=s.stock;this.shot=null;this.hint=null;this.until=0
+    this.left=s.left;this.stock=s.stock-(this.misses-s.misses);this.shot=null;this.hint=null;this.until=0
     this.slots=arrangement(this.level,this.left);this.steer(s.x,true)
     this.helped=true;this.ready();this.emit('undo')
   }
   fail(reason){
-    this.reason=reason
+    this.cancelHold();this.reason=reason
     this.helped=true;this.setPhase('failed')
   }
-  pause(){if(!['story','failed','ending'].includes(this.phase))this.paused=true}
+  pause(){this.cancelHold();if(!['story','failed','ending'].includes(this.phase))this.paused=true}
   advance(dt){
     if(this.paused)return
     const end=this.t+Math.max(0,dt)
@@ -263,16 +376,22 @@ class Campaign {
       const p=this.phase
       let at=Infinity
       if(p==='flight')at=this.since+(this.shot.passed?travel:approach)
+      if(p==='miss')at=this.since+flyPast
       if(p==='returning')at=this.since+.72
       if(p==='shift')at=this.since+shiftTime
       if(p==='clear')at=this.since+(this.last?1.32:1.04)
       if(p==='aim' && this.seconds && this.began!==null)at=this.began+this.seconds
       if(p==='meal')at=this.since+(this.step===0?3.4:3.9)
+      this.cueUntil(Math.min(at,end))
       if(at>end){this.t=end;return}
       this.t=Math.max(this.t,at)
       if(p==='flight'){
         if(!this.shot.passed){this.shot.passed=true;if(this.shot.targets.length>1)this.emit('gate',this.shot)}
         else this.land()
+      } else if(p==='miss'){
+        this.shot=null
+        if(this.spares<0)this.fail('lost')
+        else this.ready()
       } else if(p==='returning'){
         this.shot=null;this.stock=1;this.steer(this.returns>=2 ? .5 : this.x,true);this.ready()
       } else if(p==='shift'){
@@ -368,6 +487,10 @@ function arch(tint,n,preview=false) {
 }
 function label(c,word,x,y,size,fill=ivory,font='bold',align='center') {
   c.save();c.textAlign=align;c.textBaseline='middle';c.font=font+' '+size+'px Georgia,"Songti SC","Noto Serif CJK SC",serif'
+  // Centre the visible ink, including the asymmetric bearing of a full-width ！.
+  const m=c.measureText(word)
+  if(align==='center'&&Number.isFinite(m.actualBoundingBoxLeft+m.actualBoundingBoxRight))
+    x+=(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2
   c.lineJoin='round';c.strokeStyle='#26110fc9';c.lineWidth=5;c.strokeText(word,x,y+2)
   c.fillStyle=fill;c.fillText(word,x,y);c.restore()
 }
@@ -382,34 +505,80 @@ function arrow(c,x,y,d=1) {
 
 // The narrative sheets are still illustrations. Motion belongs to the independent
 // objects at the counter, steam and light. The figures never deform.
-const panels={horn:['Scenes',0,0],platform:['Scenes',1,0],stool:['Scenes',0,1],joke:['Scenes',1,1],
-  opening:['Meal',0,0],crowd:['Meal',1,0],blow:['Meal',0,1],eat:['Meal',1,1]}
+const panels={
+  lesson:['Relay',0,0],far:['Relay',1,0,.54],team:['Relay',0,1],partners:['Relay',1,1,.37],
+  fold:['Family',0,0,.46],arrival:['Family',1,0,.55],stool:['Family',0,1],supper:['Family',1,1],
+  taste:['Station',0,0,.49],curtain:['Station',1,0],guests:['Station',0,1,.39],swallow:['Station',1,1,.42],
+  blow:['Meal',0,1],eat:['Meal',1,1],joke:['Scenes',1,1]
+}
 const W=941,H=1672,G=933,P=1314
 const smooth=t=>t*t*(3-2*t)
 function scenePic(c,art,name,inGame=false){
   let img,sx,sy,sw,sh
   if(name==='home'){
     img=art.Gran;sx=0;sw=img.width;sh=sw*396/W;sy=img.height*.53-sh*.5
-  }else if(name==='band'){
-    img=art.Counter
-    sx=140;sy=0;sw=682;sh=inGame?250:682
   }else{
-    const [id,col,row]=panels[name]
-    img=art[id];sw=img.width/2-4;sh=img.height/2-4;sx=2+col*img.width/2;sy=2+row*img.height/2
+    const [id,col,row,center=.5]=panels[name]
+    img=art[id];sw=img.width/2-8;sh=img.height/2-8;sx=4+col*img.width/2;sy=4+row*img.height/2
     if(inGame){
-      const center=({horn:.50,platform:.50,crowd:.50})[name]||.5
       const crop=sw*396/W
       sy+=sh*center-crop/2;sh=crop
     }
   }
-  const height=inGame ? (name==='band'?345:396):W
+  const height=inGame?396:W
   c.drawImage(img,sx,sy,sw,sh,0,0,W,height)
+  if(name==='joke'){
+    // Keep the original scene underneath the new grips and utensils.
+    c.drawImage(art.Spoons,0,180*height/sh,360*W/sw,255*height/sh)
+  }
+  if(name==='arrival'){
+    // Only the two eyelids from the illustrated repair go over the original atlas.
+    c.save()
+    c.scale(W/sw,height/sh)
+    c.translate(828-sx,-sy)
+    c.drawImage(art.eyelids,54,74,72,43)
+    c.restore()
+  }
+}
+// Feather the generated eyelids into the original cheeks, leaving the rest
+// of the reunion illustration untouched, including Dad's brows and freckles.
+function eyelids(eyes){
+  const mask=buffer(288,172,c=>{
+    c.scale(4,4)
+    for(const [x,y,rx,ry,angle] of [[18,13,15,7.5,.40],[57,30,12,6.6,.39]]){
+      c.save();c.translate(x,y);c.rotate(angle);c.scale(rx,ry)
+      const g=c.createRadialGradient(0,0,0,0,0,1)
+      g.addColorStop(0,'white');g.addColorStop(.72,'white');g.addColorStop(1,'rgba(255,255,255,0)')
+      c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
+    }
+  })
+  const c=mask.getContext('2d')
+  c.resetTransform();c.globalCompositeOperation='source-in';c.drawImage(eyes,0,0)
+  return mask
+}
+// The source photo has an off-axis vanishing point and a cropped right rail.
+// Use the intact left rail on both sides. Feather only the inner edge of the
+// replacement to preserve the wood grain and lantern reflections in the middle.
+function tableSurface(image){
+  const height=H-382, inset=23, rim=225
+  const right=buffer(rim,height,c=>{
+    c.translate(rim,0);c.scale(-1,1)
+    c.drawImage(image,inset,384,rim,1288,0,0,rim,height)
+    const mask=c.createLinearGradient(0,0,rim,0)
+    for(const [p,a] of [[0,1],[.62,1],[1,0]])mask.addColorStop(p,'rgba(0,0,0,'+a+')')
+    c.globalCompositeOperation='destination-in'
+    c.fillStyle=mask;c.fillRect(0,0,rim,height)
+  })
+  return buffer(W,height,c=>{
+    c.drawImage(image,0,384,W,1288,-inset,0,W,height)
+    c.drawImage(right,W-rim,0)
+  })
 }
 function counterBase(art,name){
   return buffer(W,H,c=>{
     scenePic(c,art,name,true)
-    const edge=name==='band'?337:382
-    c.drawImage(art.Counter,0,384,W,1288,0,edge,W,H-edge)
+    const edge=382
+    c.drawImage(art.table,0,edge)
     const lip=c.createLinearGradient(0,edge,0,edge+30)
     ;['#180805','#7c351a','#e49046','#491d0e','#230f08','#5a2312'].forEach((color,i)=>lip.addColorStop(i/5,color))
     c.fillStyle=lip;c.fillRect(0,edge,W,30)
@@ -442,7 +611,7 @@ function ribbon(c,x,y,n,scale,color,t){
 class Painter {
   constructor(canvas,spec,art){
     this.canvas=canvas;this.c=canvas.getContext('2d')
-    this.spec=spec;this.art=art
+    this.spec=spec;this.art=art;art.table=tableSurface(art.Counter);art.eyelids=eyelids(art.Eyes)
     this.dark=haze('#100602');this.glow=haze('#ffac29');this.frost=haze('#fff8e9')
     this.arch={gold:arch(gold,2),ice:arch(ice,2),soon:arch(rose,3,true),three:arch(rose,3)}
     this.blue=porcelain(art.Counter)
@@ -462,21 +631,21 @@ class Painter {
     if(type==='order' || type==='undo'){this.fx=[];this.recoil=-9;this.bounce=-9}
     if(type==='launch')this.recoil=r.t
     if(type==='gate')this.fx.push({x:s.x*W,y:G-60,start:r.t})
-    if(type==='bump')this.bounce=r.t
+    if(type==='bump'||type==='lost')this.bounce=r.t
     if(type==='land'||type==='return'){
       for(const i of s.targets){
         const slot=r.slots.find(o=>o.id===i)
-        this.fx.push({id:i,x:slot.x*W,y:this.mouth(r),start:r.t})
+        this.fx.push({id:i,x:(r.pass?s.origin:slot.x)*W,y:this.mouth(r),start:r.t,offset:(s.offset||0)*W})
       }
     }
   }
   mouth(r){return r.last?511:465}
   story(r,time){
     const c=this.c,ending=r.phase==='ending',meal=r.phase==='meal'
-    const name=ending?'eat':meal?(r.step?'joke':'blow'):r.chapter.image
+    const name=ending?(r.step===2?'joke':'supper'):meal?(r.step?'eat':'blow'):r.chapter.image
     c.fillStyle='#111729';c.fillRect(0,0,W,H)
     c.save()
-    if(meal)c.translate(0,(H-W)*.5)
+    if(meal)c.translate(0,(H-W)*.35)
     scenePic(c,this.art,name)
     if(meal){
       const g=c.createLinearGradient(0,0,0,W)
@@ -510,11 +679,15 @@ class Painter {
       for(let j=0;j<n;j++){
         const [dx,dy]=points[j]
         const settle=!r.reduced && hit && j===n-1 ? 7*Math.sin(limit((r.t-hit.start)/.3)*Math.PI):0
-        this.sprite('dumpling',dx,dy+settle,n>1?58:68,j%2?.1:-.27)
+        // On a glancing catch, roll from the actual point of contact into the bowl.
+        const slide=r.pass&&!r.reduced&&hit&&j===n-1?1-smooth(limit((r.t-hit.start)/.19)):0
+        const px=slide?blend(dx,clamp(hit.offset/scale,-57,57),slide):dx
+        this.sprite('dumpling',px,dy+settle,n>1?58:68,j%2?.1:-.27)
       }
     }
     if(hit && !r.reduced){
       const p=limit((r.t-hit.start)/.35)
+      if(r.pass)oval(c,0,0,75,32,null,'rgba(255,218,118,'+(1-p)+')',6)
       oval(c,0,2,15+p*48,7+p*15,null,'rgba(255,249,204,'+(1-p)+')',3)
     }
     // Re-mask the contents with the actual foreground rim.
@@ -523,7 +696,7 @@ class Painter {
     if(on||r.phase==='clear'){
       oval(c,0,0,75,32,null,'#ffac406e',14)
       oval(c,0,0,75,32,null,'#ffeb9a',4)
-      star(c,75,0,10);star(c,-75,0,10)
+      if(!r.pass){star(c,75,0,10);star(c,-75,0,10)}
     }
     if(r.last){c.restore();return}
     const reserved=r.shot?.targets.includes(id)
@@ -535,7 +708,7 @@ class Painter {
       for(let j=0;j<left;j++){
         const px=(j-(left-1)/2)*34
         oval(c,px,111,12.8,12.8,reserved&&j===0?'#ed9b3a':'#321607',on?'#ffda78':ivory,4.2)
-        if(j===0&&reserved)star(c,px,111,9)
+        if(j===0&&reserved&&!r.pass)star(c,px,111,9)
       }
     }
     c.restore()
@@ -632,13 +805,26 @@ class Painter {
   air(r,slotX,y){
     const c=this.c,s=r.shot
     if(!s||r.reduced)return
+    if(r.pass){
+      // No homing. The same flight reaches the rim on hits and misses.
+      const past=r.phase==='miss'?limit(r.progress/flyPast):0
+      const q=r.phase==='miss'?1:limit(r.progress/travel)
+      const lift=4*q*(1-q),x=s.origin*W
+      const ground=blend(1336,y,q)-past*302
+      const py=ground-146*lift+past*141+past*past*35
+      const fade=1-smooth(past)
+      shadow(c,this.dark,x+5,ground+32,61-14*lift,21,.69*fade)
+      shadow(c,this.glow,x,py,94,74,.4*fade)
+      this.sprite('dumpling',x,py,104+lift*15-q*23-past*15,-.15+lift*.58-past*2.4,fade)
+      return
+    }
     const gate=s.x*W
     if(r.phase==='returning'){
       const q=limit(r.progress/.72)
       const sx=slotX[s.targets[0]]
       this.sprite('dumpling',blend(sx,r.x*W,q),blend(y,P-53,q)-Math.sin(q*Math.PI)*220,90,Math.sin(q*Math.PI)*.78-.22)
     }else if(r.progress<approach){
-      const q=limit(r.progress/approach),x=blend(s.origin*W,gate,q),py=blend(P-55,G,q)
+      const q=limit(r.progress/approach),x=blend(s.origin*W,gate,q),py=blend(r.charged?1336:P-55,G,q)
       shadow(c,this.dark,x+5,py+34,57,22,.65)
       this.sprite('dumpling',x,py-Math.sin(q*Math.PI)*56,85,-.33+.32*q)
     }else{
@@ -652,16 +838,87 @@ class Painter {
       }
     }
   }
+  passing(r,t,k,y){
+    const c=this.c,id=r.slots[0].id,shifting=r.phase==='shift'
+    const x=r.bowlAt()*W,lit=r.open&&r.inRange&&r.power===1
+    if(r.open){
+      const trail=new Path2D(),sx=r.aimX*W
+      trail.moveTo(sx,1145);trail.lineTo(sx,y+218)
+      c.save();c.setLineDash([5,24]);c.lineDashOffset=-t*65
+      line(c,trail,'#351707c2',10);line(c,trail,lit?gold:'#ffebc0b5',5)
+      c.restore()
+      if(lit)shadow(c,this.glow,x,y,218,167,.9)
+    }
+    const toRight=r.exitSide>0
+    const out=toRight?W+150:-150,entry=toRight?-135:W+135
+    const hit=this.fx.find(e=>e.id===id&&r.t-e.start<.24)
+    const dip=hit&&!r.reduced?10*Math.sin(Math.PI*(r.t-hit.start)/.24):0
+    this.bowl(r,id,blend(x,out,k),y-26*k+dip,1.51,1-k,lit,!r.left[id])
+    if(shifting)this.bowl(r,r.after[0].id,blend(entry,(r.reduced?.5:r.track())*W,k),y,1.51,k,false,false)
+    if(r.phase==='miss'){
+      const q=limit(r.progress/flyPast)
+      shadow(c,this.dark,W/2,913-q*80,135,84,.85)
+      label(c,'−1',W/2,913-q*80,83,'#ffb08a','bold')
+    }
+  }
+  sling(r,t,x){
+    const c=this.c,dt=r.t-this.recoil,held=r.held!=null
+    const loaded=r.canHold,ready=loaded&&r.power===1
+    const teach=r.level===3&&r.open&&!held&&!r.gentle&&!r.history.length&&!r.misses
+    // Idle demonstration moves the pouch only, never creates a real shot.
+    const cycle=r.reduced?0:(t-r.beatStart)%2.5
+    const demo=teach?smooth(limit((cycle-.26)/.86))*(1-smooth(limit((cycle-1.52)/.14))):0
+    const tension=loaded?Math.max(demo,r.power):0
+    const recoil=r.reduced?0:Math.cos(dt*44)*Math.exp(-dt*16)
+    const anchor=1204,seat=anchor+32+tension*127+124*recoil
+    const w=324-11*tension
+    c.save();c.translate(x,0)
+    shadow(c,this.dark,6,1350,225,178,.97)
+    if(ready||demo>.92)shadow(c,this.glow,0,seat-23,218,151,.93)
+    c.drawImage(this.art.Sling,-w/2,anchor-49,w,w*.842)
+    const bow=new Path2D()
+    bow.moveTo(-w*.37,anchor);bow.lineTo(-32,seat-4)
+    bow.quadraticCurveTo(0,seat+14,32,seat-4);bow.lineTo(w*.37,anchor)
+    line(c,bow,'#3a1007',19-tension*5)
+    line(c,bow,ready?'#f69916':'#c62f15',14-tension*5)
+    c.save();c.translate(0,-3)
+    line(c,bow,ready?'#fffdcb':'#ffb461',4);c.restore()
+    oval(c,0,seat,54,17,'#802108','#ffae44',3)
+    if(loaded&&r.stock){
+      this.sprite('dumpling',0,seat-27,111,-.15)
+      const lip=new Path2D('M -48 -3 Q 0 22 48 -3')
+      c.save();c.translate(0,seat);line(c,lip,'#7b190a',14)
+      line(c,lip,'#dc4820',9);line(c,lip,'#ffd36e',3);c.restore()
+    }
+    if(teach||held&&!ready){
+      const pulse=teach?demo:tension
+      const ringY=seat-23
+      if(teach){
+        oval(c,0,ringY,68,68,'#fff2c212','#fff2c2bb',3)
+        const chevrons=new Path2D('M -23 0 L 0 17 L 23 0 M -23 23 L 0 40 L 23 23')
+        c.save();c.translate(0,ringY+83);line(c,chevrons,'#552309',11);line(c,chevrons,ivory,6);c.restore()
+      }
+      const ring=new Path2D()
+      ring.arc(0,ringY,68,-Math.PI/2,-Math.PI/2+pulse*tau)
+      line(c,ring,'#ffdb77',9)
+    }else if(ready){
+      shadow(c,this.glow,0,seat-20,104,90,.37)
+      oval(c,0,seat-23,68,68,null,'#fff0ac',5)
+    }
+    c.restore()
+  }
   paddle(r,t){
     const c=this.c,q=limit((r.t-this.recoil)/.23)
     const dx=r.reduced?0:Math.sin((r.t-this.bounce)*58)*16*(1-limit((r.t-this.bounce)/.31))
-    const x=r.x*W+dx,y=P+(r.reduced?0:Math.sin(q*Math.PI)*19)
+    const x=(r.shot?.origin??r.aimX)*W+dx,y=P+(r.reduced?0:Math.sin(q*Math.PI)*19)
+    if(r.charged){this.sling(r,t,x);return}
     const pw=304
     shadow(c,this.dark,x+6,y+40,202,78,.96)
     this.sprite('paddle',x,y,pw)
-    for(let j=0;j<r.stock;j++){
-      const at=(j-(r.stock-1)/2), size=r.stock>3?69:r.stock===3?79:92
-      const sx=x+at*(r.stock>3?59:72)
+    const stock=r.stock
+    for(let j=0;j<stock;j++){
+      const at=(j-(stock-1)/2), size=stock>3?69:stock===3?79:92
+      const sx=x+at*(stock>3?59:72)
       shadow(c,this.dark,sx,y-21,56,19,.8)
       this.sprite('dumpling',sx,y-53-Math.abs(at)*6+(r.reduced?0:Math.sin(t*3+j)*2),size,-.39+j*.19)
     }
@@ -683,7 +940,8 @@ class Painter {
     const y=this.mouth(r)
     const slotX={}
     const L=r.lanes,selected=(r.shot||L[r.lane]).targets
-    for(const s of r.slots){
+    if(r.pass)this.passing(r,t,k,y)
+    else for(const s of r.slots){
       const dest=shifting?r.after.find(o=>o.id===s.id):s
       const x=blend(s.x,dest?.x??s.x,k)*W
       const pos=y-(dest?0:125*k)
@@ -692,7 +950,7 @@ class Painter {
       this.bowl(r,s.id,x,pos,scale,dest?1:1-k,selected.includes(s.id)&&r.left[s.id]>0&&!shifting,!r.left[s.id])
       if(!r.left[s.id]&&!r.reduced)ribbon(c,x,pos-17,2,.85,ivory,t)
     }
-    if(!shifting&&!clear)this.lanes(r,t,L,slotX)
+    if(!r.pass&&!shifting&&!clear)this.lanes(r,t,L,slotX)
     if(!clear)this.paddle(r,t)
     this.air(r,slotX,y)
     this.fx=this.fx.filter(e=>r.t-e.start<.57)
@@ -842,10 +1100,14 @@ class Sound {
   }
   event(r,type,p){
     if(type==='phase' && p==='story'){
-      this.cue(r.last?'quiet':r.level===4?'train':r.level>=2?'band':'intro')
+      this.cue(r.last?'quiet':r.level>=5?'train':r.level>=2?'band':'intro')
       if(r.level>0){this.fx(1,.58,.89);this.fx(1,.58,.89,.24)}
     }
+    if(type==='wind')this.fx(1,.46,.68)
+    if(type==='beat')this.fx(3,.43,1.38)
+    if(type==='land'&&p.timely)this.fx(3,.19,1.16,.09)
     if(type==='launch')this.fx(1,.39)
+    if(type==='lost')this.fx(3,.29,.56)
     if(type==='bump'||type==='undo')this.fx(1,.26,.85)
     if(type==='gate')this.fx(2,.24,p.targets.length===3?1.15:1)
     if(type==='land'||type==='return')this.fx(3,.28)
@@ -871,7 +1133,7 @@ let locale=requested==='zh'||requested==='zh-cn'||requested==='zh-hans'?'zh-CN':
 let words=languages[locale]
 const sound=new Sound($('#music'),$('#audioNotice'),words)
 const art={}
-await Promise.all(['Counter','Pieces','Gran','Scenes','Meal'].map(async name=>{
+await Promise.all(['Family','Eyes','Station','Counter','Pieces','Gran','Scenes','Spoons','Meal','Relay','Sling'].map(async name=>{
   const image=art[name]=new Image()
   image.src=assetURL(name+'.webp')
   await image.decode()
@@ -947,23 +1209,23 @@ function localize(code){
   lastState=routeState=''
 }
 function copy(ending){
-  const i=r.level,chapter=words.chapters[i]
-  put($('#chapter'),ending?words.endLabel:words.chapter(i))
+  const i=r.level,chapter=words.chapters[i],after=ending&&r.step===2
+  put($('#chapter'),after?words.afterLabel:ending?words.endLabel:words.chapter(i))
   if(i===0)$('#title').innerHTML=words.opening
-  else put($('#title'),ending?words.endTitle:chapter.name)
-  put($('#story'),ending?words.endStory:chapter.story)
-  put($('#next'),ending?words.again:words.buttons[i])
+  else put($('#title'),after?words.afterTitle:ending?words.endTitle:chapter.name)
+  put($('#story'),after?words.afterStory:ending?words.endStory:chapter.story)
+  put($('#next'),after?words.again:ending?words.spoons:words.buttons[i])
   $('#next').disabled=false
   $('#page').classList.toggle('ending',ending)
   if((ending || i>0) && document.activeElement!==$('#language'))$('#next').focus({preventScroll:true})
 }
 function overlay(){
-  const pause=r.paused,expired=r.reason==='time',idx=pause?0:expired?1:2
+  const pause=r.paused,expired=r.reason==='time',lost=r.reason==='lost',idx=pause?0:expired?1:lost?3:2
   put($('#heading'),words.headings[idx])
-  put($('#explain'),words.explanations[idx])
+  put($('#explain'),pause&&r.pass?words.passHelp:words.explanations[idx])
   put($('#resume'),pause?words.resume:words.retry)
   put($('#second'),pause?words.restart:words.undo)
-  visible($('#second'),pause||!expired)
+  visible($('#second'),pause||(!expired&&!lost))
   visible($('#gentle'),r.level>=2 && !r.last)
   put($('#gentle'),!pause && expired?words.untimed:r.gentle?words.gentleOn:words.gentleOff)
   $('#gentle').setAttribute('aria-pressed',r.gentle)
@@ -978,6 +1240,7 @@ function display(){
     lastState=state
     route()
     visible($('#page'),book)
+    visible($('#memory'),closing&&!popup)
     visible($('#overlay'),popup)
     visible($('#play'),showPlay)
     nav.classList.toggle('musicOnly',book||closing||popup)
@@ -987,7 +1250,10 @@ function display(){
     if(book||popup)put($('#summary'),'')
     if(book)copy(phase==='ending')
     else if(popup)overlay()
-    else if(closing)put($('#summary'),words.closing[r.step])
+    else if(closing){
+      put($('#memory'),words.closing[r.step])
+      put($('#summary'),words.closing[r.step])
+    }
     if(showPlay){
       $('#undo').disabled=!r.history.length||!r.open
       $('#hint').disabled=!r.open
@@ -1008,15 +1274,35 @@ function display(){
     }
     const warning=r.until>r.t
     let lesson=words.chapters[r.level].lessons[r.tray]
-    if(r.history.length && r.level>=3){
+    if(!r.pass && r.history.length && r.level>=3){
       if(r.slots.length===1)lesson=words.lastBowl
       else if(r.slots.length===2)lesson=words.twoBowls
-      else if(r.slots.length===3 && r.level===4)lesson=words.threeBowls
+      else if(r.slots.length===3 && r.level===5)lesson=words.threeBowls
     }
-    const help=warning?words[r.notice]:words[r.hintKey]||lesson
+    if(r.pass){
+      const i=r.slots[0].id+1
+      put($('#count'),words.count(r.level,0,1)+' · '+words.bowl(i,r.order.length))
+      if(r.moving&&!r.relay)lesson=words.slide
+      if(!r.moving&&(r.relay||r.history.length))lesson=words.line
+      if(r.gentle)lesson=words.easyAim
+    }
+    const help=warning&&r.held==null?words[r.notice]:words[r.hintKey]||lesson
     const first=r.level===0 && !r.history.length && !warning && !r.hint
     put($('#aim'),phase==='clear'?'':first?words.openingAim:phase==='flight' && !r.stock?words.one:words.stock(r.stock))
     put($('#tip'),phase==='clear'?'':first?words.openingTip:help)
+    if(r.charged){
+      let headline=words.stock(r.stock)
+      if(r.open&&r.held!=null){
+        const action=r.power<1?words.wind:r.pass?(r.inRange?words.fire:r.moving?words.lead:words.aimBowl):words.ready
+        headline+=' · '+action
+      }else if(r.pass){
+        if(phase==='miss')headline=words.loss(r.stock)
+        else if(r.relay&&r.streak&&phase!=='aim')headline+=' · '+words.streak(r.streak)
+        else headline+=' · '+words.reserve(r.spares)
+      }else if(r.open&&!r.gentle)headline+=' · '+words.wind
+      if(phase==='clear')headline=r.relay&&r.best?words.best(r.best):''
+      put($('#aim'),headline)
+    }
   }
   put($('#summary'),words.summary(r.level,demand,r.stock,$('#tip').textContent,aim))
 }
@@ -1034,7 +1320,8 @@ function frame(now){
   }
   requestAnimationFrame(frame)
 }
-function cancel(){
+function cancel(keepCharge=false){
+  if(!keepCharge)r.cancelHold()
   const old=id;id=null
   if(old!==null&&canvas.hasPointerCapture(old))canvas.releasePointerCapture(old)
 }
@@ -1062,6 +1349,7 @@ function undo(){
 function start(){
   sound.resume();cancel()
   if(r.phase==='ending'){
+    if(r.borrowSpoons()){draw();return}
     r.medals=[];r.story(0);draw();return
   }
   if(r.phase!=='story')return
@@ -1088,21 +1376,23 @@ $('#gentle').onclick=()=>{
 $('#hint').onclick=()=>{sync();cancel();r.assist();resetFocus();draw()}
 $('#share').onclick=()=>{if(r.last&&r.open){r.choose(1);r.shoot();draw()}}
 $('#music').addEventListener('click',e=>{if(e.detail&&r.open)resetFocus()})
+let startY=0
+const pull=e=>r.drawBack((e.clientY-startY)/canvas.getBoundingClientRect().height)
 const pos=e=>(e.clientX-canvas.getBoundingClientRect().left)/canvas.getBoundingClientRect().width
 canvas.addEventListener('pointerdown',e=>{
-  if(id!==null || e.button!==0 || !e.isPrimary || !r.open)return
-  sync();if(!r.open)return
-  id=e.pointerId;canvas.setPointerCapture(id);resetFocus()
-  r.steer(pos(e),true);draw()
+  if(id!==null || r.held!=null || e.button!==0 || !e.isPrimary)return
+  sync();if(!r.canHold)return
+  startY=e.clientY;id=e.pointerId;canvas.setPointerCapture(id);resetFocus()
+  r.steer(pos(e),true);r.press();draw()
 })
 canvas.addEventListener('pointermove',e=>{
-  if(id!==e.pointerId||!r.open)return
-  sync();if(r.open)r.steer(pos(e));draw()
+  if(id!==e.pointerId)return
+  sync();if(r.canHold){pull(e);r.steer(pos(e))}draw()
 })
 canvas.addEventListener('pointerup',e=>{
   if(e.pointerId!==id)return
-  sync();cancel()
-  if(r.open){r.steer(pos(e));r.shoot()}
+  sync();pull(e);cancel(true)
+  if(r.open){r.steer(pos(e));r.shoot()}else r.cancelHold()
   draw()
 })
 for(const name of ['lostpointercapture','pointercancel'])canvas.addEventListener(name,e=>{if(e.pointerId===id)cancel()})
@@ -1112,14 +1402,23 @@ document.addEventListener('keydown',e=>{
   if(key==='Escape'){pause();return}
   if(e.target instanceof HTMLButtonElement && (key==='Enter'||key==='Space'))return
   if(['story','ending'].includes(r.phase) && (key==='Enter'||key==='Space')){e.preventDefault();start();return}
+  if(!r.open&&r.canHold&&id===null&&(key==='Space'||key==='Enter')){
+    e.preventDefault();sync();r.press();return
+  }
   if(!r.open||id!==null)return
   sync();if(!r.open)return
   if(['KeyA','ArrowLeft','KeyD','ArrowRight'].includes(key)){
     e.preventDefault();r.choose(r.lane+(['KeyA','ArrowLeft'].includes(key)?-1:1));resetFocus()
-  }else if(key==='Space'||key==='Enter'){e.preventDefault();r.shoot()}
+  }else if(key==='Space'||key==='Enter'){e.preventDefault();if(r.charged)r.press();else r.shoot()}
   else if(key==='KeyZ')undo()
   else if(key==='KeyH')r.assist()
   else if(key==='KeyR')retry()
+  draw()
+})
+document.addEventListener('keyup',e=>{
+  if(!['Space','Enter'].includes(e.code)||id!==null||r.held==null)return
+  e.preventDefault();sync()
+  if(r.open)r.shoot();else r.cancelHold()
   draw()
 })
 media.addEventListener('change',e=>{r.reduced=e.matches;draw()})

@@ -41,6 +41,8 @@ nav.musicOnly #music{flex-direction:row;gap:9px;font-size:16px}
 #caption{position:absolute;bottom:2.75%;left:2%;right:2%;line-height:1.28}
 #aim{display:block;color:#ffe3a6;font-size:5cqw;font-weight:normal}
 #tip{display:block;margin-top:1.25cqw;font-size:4.1cqw;color:#ffedda}
+#memory{position:absolute;top:75%;left:6%;width:88%;margin:0;text-align:center;line-height:1.7;font-size:max(12px,4.55cqw);white-space:pre-line;text-wrap:balance;color:var(--cream);pointer-events:none}
+#memory::before{content:"";display:block;background:linear-gradient(90deg,transparent,#efbc79,transparent);height:1px;width:28%;margin:0 auto 4cqw}
 #page{background:linear-gradient(transparent 43%,#1117290d 47%,#111729 57%,#0f1524 100%);text-align:center;overflow:hidden}
 #copy{position:absolute;left:0;right:0;bottom:3%;height:40%;padding:0 4%;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column}
 .eyebrow{color:#efbc79;display:flex;gap:3cqw;align-items:center;justify-content:center;font:600 3cqw/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.17em}
@@ -51,7 +53,8 @@ h1,h2{font-weight:400;margin:0;font-size:9cqw;letter-spacing:-.035em;line-height
 h1 em{color:#f7c174}
 #story,#explain{margin:0;color:#eee2ce;font-size:4.55cqw;line-height:1.46;white-space:pre-line;text-wrap:balance}
 .brass{display:flex;align-items:center;justify-content:center;min-width:min(92%,48cqw);padding:0 7.5cqw;color:#351506;font-size:5cqw;line-height:1.1;height:12.8cqw;background:linear-gradient(#ffe5ad,#e1a24e);border:1px solid #ffe5ab;border-radius:50px;box-shadow:0 0 0 3px #171925,0 0 0 4px #bd894a,0 5px 21px #02061685;text-shadow:0 1px 1px #ffdf8f}
-#next:after{content:"";width:1.6cqw;height:1.6cqw;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 0 0 3.4cqw}
+#next{position:relative;padding-inline:9cqw}
+#next:after{content:"";position:absolute;right:4cqw;width:1.6cqw;height:1.6cqw;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0}
 #overlay{background:linear-gradient(#0b0e18a8,#0d1323fa 40%,#10131fee);text-align:center;display:grid;place-items:center}
 #overlay>div{width:88%;display:flex;flex-direction:column;align-items:center;gap:4cqw}
 #explain{margin-bottom:3cqw}
